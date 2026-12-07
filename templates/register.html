@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}PyQuest Register{% endblock %}
+{% block bodyclass %}center{% endblock %}
+{% block content %}
+<div class="box">
+  <div style="font-size:55px;margin-bottom:10px">🚀</div>
+  <h1>Create Account</h1>
+  <p>Join PyQuest and start your Python learning journey.</p>
+  {% with msgs = get_flashed_messages() %}{% for m in msgs %}<div class="flash">{{ m }}</div>{% endfor %}{% endwith %}
+  <form method="POST">
+    <input type="text" name="username" placeholder="Enter Username" required>
+    <input type="email" name="email" placeholder="Enter Email" required>
+    <input type="password" name="password" placeholder="Create Password" required>
+    <button type="submit" style="width:100%;margin-top:15px">Register</button>
+  </form>
+  <div class="links">Already have an account? <a href="/login">Login</a></div>
+</div>
+{% endblock %}

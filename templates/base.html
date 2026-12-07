@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}PyQuest{% endblock %}</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:linear-gradient(135deg,#4facfe,#00f2fe);min-height:100vh;padding:24px}
+body.center{display:flex;justify-content:center;align-items:center}
+.box{background:#fff;width:100%;max-width:420px;padding:40px;border-radius:20px;box-shadow:0 10px 25px rgba(0,0,0,.2);text-align:center}
+.wrap{max-width:1000px;margin:auto}
+.panel{background:#fff;padding:25px;border-radius:15px;box-shadow:0 5px 15px rgba(0,0,0,.15);margin-bottom:25px}
+h1{color:#333;margin-bottom:15px}
+h2,h3{color:#555;margin-bottom:8px}
+p{color:#666;line-height:1.6;margin-bottom:12px}
+input{width:100%;padding:12px;margin:10px 0;border:1px solid #ddd;border-radius:8px;font-size:16px}
+input:focus{outline:none;border-color:#4facfe}
+button,.btn{display:inline-block;text-decoration:none;padding:12px 25px;border:none;border-radius:10px;background:#4facfe;color:#fff;font-size:16px;font-weight:bold;cursor:pointer;transition:.3s}
+button:hover,.btn:hover{background:#008cff}
+.btn.light{background:#fff;color:#4facfe}.btn.light:hover{background:#4facfe;color:#fff}
+.btn.block{display:block;width:100%;margin:10px 0}
+.btn.green{background:#28a745}.btn.green:hover{background:#218838}
+.links{margin-top:18px;color:#666}
+.links a,a.link{color:#4facfe;font-weight:bold;text-decoration:none}
+.flash{background:#fff3cd;color:#664d03;padding:10px 14px;border-radius:8px;margin-bottom:15px;text-align:left}
+.stats{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-bottom:25px}
+.card{background:#fff;width:250px;padding:20px;border-radius:15px;text-align:center;box-shadow:0 5px 15px rgba(0,0,0,.15)}
+.card p{font-size:24px;font-weight:bold;color:#4facfe;margin:0}
+.bar{width:100%;height:20px;background:#ddd;border-radius:20px;overflow:hidden;margin-top:10px}
+.bar>div{height:100%;background:#4facfe}
+.actions{text-align:center}.actions .btn{margin:8px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:12px;text-align:left;border-bottom:1px solid #eee;color:#444}
+tr.me td{background:#e8f4ff;font-weight:bold}
+.done{color:#28a745;font-weight:bold}
+</style>
+</head>
+<body class="{% block bodyclass %}{% endblock %}">
+{% block content %}{% endblock %}
+</body>
+</html>

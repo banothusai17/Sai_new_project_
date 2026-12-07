@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Leaderboard{% endblock %}
+{% block content %}
+<div class="wrap">
+  <div class="panel" style="text-align:center"><h1>🏅 Leaderboard</h1></div>
+  <div class="panel">
+    <table>
+      <tr><th>#</th><th>Player</th><th>Level</th><th>Badge</th><th>XP</th></tr>
+      {% for u in users %}
+      <tr class="{{ 'me' if u.id == me }}">
+        <td>{{ loop.index }}</td><td>{{ u.username }}</td><td>{{ u.level }}</td><td>{{ u.badge }}</td><td>{{ u.xp }}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="5">No players yet — be the first to register!</td></tr>
+      {% endfor %}
+    </table>
+  </div>
+  <div class="actions">
+    {% if me %}<a href="/dashboard" class="btn light">⬅ Dashboard</a>{% else %}<a href="/" class="btn light">⬅ Home</a>{% endif %}
+  </div>
+</div>
+{% endblock %}

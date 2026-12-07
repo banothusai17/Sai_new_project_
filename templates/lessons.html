@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Python Lessons{% endblock %}
+{% block content %}
+<div class="wrap">
+  <div class="panel"><h1>📚 Python Lessons</h1></div>
+  {% for lesson in lessons %}
+  <div class="panel">
+    <h2>{{ lesson.title }} {% if lesson.id in done %}<span class="done">✔ Completed</span>{% endif %}</h2>
+    <a class="btn" href="/lesson/{{ lesson.id }}">Read Lesson</a>
+  </div>
+  {% else %}
+  <div class="panel"><h2>No lessons available.</h2></div>
+  {% endfor %}
+  <div class="actions"><a href="/dashboard" class="btn light">⬅ Dashboard</a></div>
+</div>
+{% endblock %}

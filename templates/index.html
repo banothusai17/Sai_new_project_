@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block bodyclass %}center{% endblock %}
+{% block content %}
+<div class="box">
+  <div style="font-size:60px;margin-bottom:10px">🐍</div>
+  <h1>Welcome to PyQuest 🚀</h1>
+  <p>Learn Python through interactive lessons, XP rewards, badges and a live leaderboard.</p>
+  {% with msgs = get_flashed_messages() %}{% for m in msgs %}<div class="flash">{{ m }}</div>{% endfor %}{% endwith %}
+  <a href="/register" class="btn block green">Register</a>
+  <a href="/login" class="btn block">Login</a>
+  <a href="/leaderboard" class="link">🏅 View Leaderboard</a>
+  <p style="margin-top:20px;font-size:14px;color:#888">Gamified Python Learning Platform</p>
+</div>
+{% endblock %}
